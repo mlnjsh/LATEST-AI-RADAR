@@ -2,7 +2,7 @@
 
 > Automated tracking of AI tools, news, and pricing from [Matt Wolfe's YouTube channel](https://www.youtube.com/@mreflow) (@mreflow)
 
-This repo auto-monitors Matt Wolfe's channel for new videos, extracts AI tools mentioned with usage descriptions and pricing, and sends WhatsApp alerts when new content drops.
+This repo auto-monitors Matt Wolfe's channel for new videos, extracts AI tools mentioned with usage descriptions and pricing, and sends Gmail notifications when new content drops.
 
 ## How It Works
 
@@ -10,7 +10,7 @@ This repo auto-monitors Matt Wolfe's channel for new videos, extracts AI tools m
 2. **Python script** fetches video data via YouTube Data API v3
 3. **Extracts** tools, usage, and pricing from video descriptions
 4. **Commits** new video summaries to this repo automatically
-5. **Sends WhatsApp** alert via Twilio with tool summary
+5. **Sends Gmail** notification with tool summary
 
 ## Video Index (Jan 2026 - Present)
 
@@ -97,16 +97,15 @@ cp .env.example .env
 | Service | Purpose | Get it at |
 |---|---|---|
 | YouTube Data API v3 | Fetch video data | [Google Cloud Console](https://console.cloud.google.com/) |
-| Twilio | WhatsApp messages | [Twilio Console](https://www.twilio.com/) |
+| Gmail App Password | Email notifications | [Google App Passwords](https://myaccount.google.com/apppasswords) |
 
 ### 4. GitHub Secrets (for Actions)
 Add these secrets to your repo settings:
 - `YOUTUBE_API_KEY`
 - `YOUTUBE_CHANNEL_ID` (default: `UCi1TLbplEHIBMWKj10lkdAw`)
-- `TWILIO_ACCOUNT_SID`
-- `TWILIO_AUTH_TOKEN`
-- `TWILIO_WHATSAPP_FROM`
-- `TWILIO_WHATSAPP_TO`
+- `GMAIL_ADDRESS` (your Gmail address)
+- `GMAIL_APP_PASSWORD` (16-char app password)
+- `NOTIFY_EMAIL` (where to receive alerts)
 
 ### 5. Backfill existing videos
 ```bash
@@ -118,24 +117,13 @@ python scripts/monitor.py backfill 2026-01-01
 python scripts/monitor.py
 ```
 
-## WhatsApp Alert Format
+## Email Alert Format
 
-When a new video is detected, you'll receive:
-
-```
-NEW AI VIDEO ALERT
-
-[Video Title]
-Date: 2026-XX-XX
-https://youtube.com/watch?v=...
-
-Tools Mentioned:
-- Tool 1 (Price)
-- Tool 2 (Free)
-- Tool 3
-
-Full analysis: github.com/mlnjsh/LATEST-AI-RADAR
-```
+When a new video is detected, you'll receive a styled HTML email with:
+- Video title and thumbnail
+- Direct YouTube link
+- AI tools table with descriptions and pricing
+- Link to full analysis on GitHub
 
 ## License
 
@@ -143,5 +131,5 @@ MIT - Use freely.
 
 ---
 
-*Built with Python, YouTube Data API, Twilio, and GitHub Actions*
+*Built with Python, YouTube Data API, Gmail SMTP, and GitHub Actions*
 *Auto-updated every 6 hours*
