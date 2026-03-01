@@ -81,7 +81,7 @@ Here's a consolidated view of the most frequently mentioned AI tools across all 
 
 ### 1. Clone and install
 ```bash
-git clone https://github.com/YOUR_USERNAME/LATEST-AI-RADAR.git
+git clone https://github.com/mlnjsh/LATEST-AI-RADAR.git
 cd LATEST-AI-RADAR
 pip install -r requirements.txt
 ```
@@ -134,7 +134,7 @@ Tools Mentioned:
 - Tool 2 (Free)
 - Tool 3
 
-Full analysis: github.com/YOUR_USERNAME/LATEST-AI-RADAR
+Full analysis: github.com/mlnjsh/LATEST-AI-RADAR
 ```
 
 ## License
